@@ -19,7 +19,7 @@ const aiWorksData = [
       { label: "Tool", value: "Antigravity IDE" }
     ]
   },
-  {
+  /* {
     title: "DATA PIPELINE",
     desc: "실시간 데이터 수집 및 분석을 위한 Docker 기반의 데이터 파이프라인입니다. (Node-RED, Kafka, TimescaleDB, Grafana 연동)",
     color: "blue",
@@ -39,7 +39,7 @@ const aiWorksData = [
       { name: "EMQX", url: "https://emqx.minstudio.app", icon: "ph-broadcast", color: "text-emerald-600", note: "(admin/emqx@admin)" },
       { name: "Grafana", url: "https://grafana.minstudio.app", icon: "ph-chart-line", color: "text-orange-500" }
     ]
-  },
+  }, */
 
   /* {
     title: "Home 시스템",
@@ -59,7 +59,7 @@ const aiWorksData = [
       { label: "Tool", value: "Antigravity IDE" }
     ]
   }, */
-  {
+  /* {
     title: "챗봇 시스템",
     desc: "Upstage와 Pinecone을 연동한 실시간 AI 대화형 챗봇 서비스입니다.",
     url: "https://chatbot.minstudio.app",
@@ -76,7 +76,7 @@ const aiWorksData = [
       { label: "Deploy", value: "데스크탑 PC", sub: "(GitHub Actions)" },
       { label: "Tool", value: "Antigravity IDE" }
     ]
-  },
+  }, */
   {
     title: "민스튜디오",
     desc: "개인 프로젝트와 AI 작업물을 소개하는 포트폴리오 및 기술 블로그 웹사이트입니다.",
@@ -119,7 +119,7 @@ const aiWorksData = [
       { label: "Tool", value: "Antigravity IDE" }
     ]
   },
-  {
+  /* {
     title: "민에디터",
     desc: "C++로 자체 개발한 Windows 환경 전용 커스텀 텍스트 에디터 프로그램입니다.",
     url: "https://devminihouse.mycafe24.com/file/MinEditor_Setup.zip",
@@ -173,7 +173,7 @@ const aiWorksData = [
       { label: "Tool", value: "Antigravity IDE" }
     ],
     adminUrl: "https://shop.minstudio.app/admin"
-  }
+  } */
 ];
 
 export default function AIWorks() {
@@ -187,23 +187,22 @@ export default function AIWorks() {
       {works.map((work, idx) => {
         const isClickable = !!work.url;
         const CardElement = isClickable ? 'a' : 'div';
-        const cardProps = isClickable 
-          ? { href: work.url, target: "_blank", rel: "noopener noreferrer" } 
+        const cardProps = isClickable
+          ? { href: work.url, target: "_blank", rel: "noopener noreferrer" }
           : {};
 
         return (
           <CardElement
             key={idx}
             {...cardProps}
-            className={`group relative flex flex-col p-4 bg-white rounded-2xl border border-slate-200/60 shadow-sm ${
-              isClickable ? 'hover:shadow-md hover:-translate-y-1 cursor-pointer' : ''
-            } transition-all duration-300 overflow-hidden`}
+            className={`group relative flex flex-col p-4 bg-white rounded-2xl border border-slate-200/60 shadow-sm ${isClickable ? 'hover:shadow-md hover:-translate-y-1 cursor-pointer' : ''
+              } transition-all duration-300 overflow-hidden`}
           >
             {/* Hover Gradient Background */}
             {isClickable && (
               <div className="absolute inset-0 bg-gradient-to-br from-slate-50 to-white opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
             )}
-            
+
             <div className="relative z-10">
               <div className="flex items-center gap-3 mb-4">
                 {(work.customIcon || work.icon) && (
@@ -241,50 +240,50 @@ export default function AIWorks() {
                       {work.isDownload ? 'MinEditor_Setup.zip' : work.url.replace('https://', '')}
                     </div>
                   )}
-                {work.adminUrl && (
-                  <div
-                    onClick={(e) => {
-                      e.preventDefault();
-                      window.open(work.adminUrl, '_blank', 'noopener,noreferrer');
-                    }}
-                    className="text-[11px] text-violet-500 font-medium mt-0.5 flex items-center gap-1 opacity-70 hover:opacity-100 transition-opacity text-left z-20 relative cursor-pointer"
-                  >
-                    <i className="ph-bold ph-user-gear"></i>
-                    [Admin] {work.adminUrl.replace('https://', '')}
-                  </div>
-                )}
-                {work.extraUrls && work.extraUrls.map((extra, idx) => (
-                  <div
-                    key={idx}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      if (extra.isModal) {
-                        setActiveImage(extra.url);
-                      } else {
-                        window.open(extra.url, '_blank', 'noopener,noreferrer');
-                      }
-                    }}
-                    className={`text-[11px] ${extra.color || 'text-blue-500'} font-medium mt-0.5 flex items-center gap-1 opacity-70 hover:opacity-100 transition-opacity text-left z-20 relative cursor-pointer`}
-                  >
-                    <i className={`ph-bold ${extra.icon || 'ph-link'}`}></i>
-                    {extra.url.startsWith('http') ? extra.url.replace('https://', '') : extra.name} {extra.note && <span className="text-[10px] text-slate-400 font-normal ml-1">{extra.note}</span>}
-                  </div>
-                ))}
+                  {work.adminUrl && (
+                    <div
+                      onClick={(e) => {
+                        e.preventDefault();
+                        window.open(work.adminUrl, '_blank', 'noopener,noreferrer');
+                      }}
+                      className="text-[11px] text-violet-500 font-medium mt-0.5 flex items-center gap-1 opacity-70 hover:opacity-100 transition-opacity text-left z-20 relative cursor-pointer"
+                    >
+                      <i className="ph-bold ph-user-gear"></i>
+                      [Admin] {work.adminUrl.replace('https://', '')}
+                    </div>
+                  )}
+                  {work.extraUrls && work.extraUrls.map((extra, idx) => (
+                    <div
+                      key={idx}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        if (extra.isModal) {
+                          setActiveImage(extra.url);
+                        } else {
+                          window.open(extra.url, '_blank', 'noopener,noreferrer');
+                        }
+                      }}
+                      className={`text-[11px] ${extra.color || 'text-blue-500'} font-medium mt-0.5 flex items-center gap-1 opacity-70 hover:opacity-100 transition-opacity text-left z-20 relative cursor-pointer`}
+                    >
+                      <i className={`ph-bold ${extra.icon || 'ph-link'}`}></i>
+                      {extra.url.startsWith('http') ? extra.url.replace('https://', '') : extra.name} {extra.note && <span className="text-[10px] text-slate-400 font-normal ml-1">{extra.note}</span>}
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
 
-            <ul className="space-y-1.5">
-              {work.items.map((item, i) => (
-                <li key={i} className="flex gap-2 text-[13px] leading-tight">
-                  <span className={`font-bold w-[72px] whitespace-nowrap shrink-0 ${work.textDark} opacity-80`}>{item.label}</span>
-                  <span className="flex flex-wrap items-baseline gap-1 text-slate-600 font-medium">
-                    <span>{item.value}</span>
-                    {item.sub && <span className="text-[11px] text-slate-400">{item.sub}</span>}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
+              <ul className="space-y-1.5">
+                {work.items.map((item, i) => (
+                  <li key={i} className="flex gap-2 text-[13px] leading-tight">
+                    <span className={`font-bold w-[72px] whitespace-nowrap shrink-0 ${work.textDark} opacity-80`}>{item.label}</span>
+                    <span className="flex flex-wrap items-baseline gap-1 text-slate-600 font-medium">
+                      <span>{item.value}</span>
+                      {item.sub && <span className="text-[11px] text-slate-400">{item.sub}</span>}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
             {/* Link Indicator */}
             {isClickable && (
@@ -316,7 +315,7 @@ export default function AIWorks() {
               </p>
             </div>
           </div>
-          
+
           <button
             onClick={() => setIsExpanded(!isExpanded)}
             className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 hover:text-slate-800 font-bold text-xs shadow-sm transition-all cursor-pointer select-none shrink-0"
@@ -336,16 +335,16 @@ export default function AIWorks() {
               className="overflow-hidden"
             >
               <div className="mt-4 mb-2">
-                 <h3 className="text-[13px] font-bold text-slate-700 flex items-center gap-2 mb-3 ml-1">
+                {/* <h3 className="text-[13px] font-bold text-slate-700 flex items-center gap-2 mb-3 ml-1">
                    <div className="w-6 h-6 rounded-md bg-slate-50 border border-slate-100 flex items-center justify-center">
                      <i className="ph-fill ph-squares-four text-slate-500 text-sm"></i>
                    </div>
                    개별 프로젝트
-                 </h3>
-                 {renderCards(otherWorks)}
+                 </h3> */}
+                {renderCards(otherWorks)}
               </div>
 
-              <div className="w-full h-px bg-slate-100/80 my-6"></div>
+              {/* <div className="w-full h-px bg-slate-100/80 my-6"></div>
 
               <div className="mb-2">
                  <h3 className="text-[13px] font-bold text-slate-700 flex items-center gap-2 mb-3 ml-1">
@@ -355,7 +354,7 @@ export default function AIWorks() {
                    SSO 연동 생태계
                  </h3>
                  {renderCards(ssoWorks)}
-              </div>
+              </div> */}
             </motion.div>
           )}
         </AnimatePresence>
@@ -382,7 +381,7 @@ export default function AIWorks() {
                 닫기
               </button>
             </div>
-            
+
             {/* Modal Content */}
             <div className="p-4 flex justify-center bg-slate-950/20">
               <img
