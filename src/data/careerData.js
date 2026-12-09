@@ -1,5 +1,16 @@
 export const careerData = [
   {
+    id: 9,
+    company: "㈜제이투이",
+    period: "2026.08 ~ 2026.11",
+    duration: "2.5개월",
+    role: "프리랜서",
+    description: "-노블카운티 요양시스템 구축 - 고객지원, 시설관리 개발 (Claude Code 활용)",
+    techStack: ["Spring Boot", "Vue3", "Oracle", "Claude Code"],
+    projects: [],
+    securityNote: "보안 정책상 프로젝트 화면은 외부 노출이 제한되어 있습니다."
+  },
+  {
     id: 1,
     company: "㈜다솜메디케어",
     period: "2019.02 ~ 2025.12",

@@ -2,23 +2,6 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const aiWorksData = [
-  {
-    title: "ERP 시스템",
-    desc: "사내 업무 효율과 데이터 관리를 위한 맞춤형 통합 ERP 시스템입니다.",
-    url: "https://erp.minstudio.app",
-    icon: "ph-buildings",
-    color: "emerald",
-    bgLight: "bg-emerald-50",
-    textDark: "text-emerald-700",
-    iconColor: "#10b981",
-    items: [
-      { label: "Front", value: "Next.js 14", sub: "(App Router)" },
-      { label: "Back", value: "Python", sub: "(FastAPI)" },
-      { label: "DB", value: "PostgreSQL" },
-      { label: "Deploy", value: "AWS EC2", sub: "(Docker, GitHub Actions)" },
-      { label: "Tool", value: "Antigravity IDE" }
-    ]
-  },
   /* {
     title: "DATA PIPELINE",
     desc: "실시간 데이터 수집 및 분석을 위한 Docker 기반의 데이터 파이프라인입니다. (Node-RED, Kafka, TimescaleDB, Grafana 연동)",
@@ -116,6 +99,24 @@ const aiWorksData = [
       { label: "Media", value: "Oracle OCI Storage" },
       { label: "Deploy", value: "Vercel", sub: "(GitHub 연동)" },
       { label: "Content", value: "Gemini" },
+      { label: "Tool", value: "Antigravity IDE" }
+    ]
+  },
+  {
+    title: "유랭크 (URank)",
+    desc: "지금 유튜브에서 뜨는 영상과 떡상 신호를 한눈에 확인할 수 있는 서비스입니다.",
+    url: "https://urank.minstudio.app",
+    icon: "ph-youtube-logo",
+    color: "red",
+    bgLight: "bg-red-50",
+    textDark: "text-red-700",
+    iconColor: "#ef4444",
+    items: [
+      { label: "Front", value: "Next.js 16 (App Router) · React 19 · TypeScript" },
+      { label: "DB", value: "PostgreSQL 16", sub: "(시계열 스냅샷 저장)" },
+      { label: "Media", value: "YouTube Thumbnail CDN · PWA" },
+      { label: "Deploy", value: "Docker Compose · Caddy", sub: "(Self-hosted)" },
+      { label: "Content", value: "YouTube Data API v3 · RSS · Python 수집 워커" },
       { label: "Tool", value: "Antigravity IDE" }
     ]
   },

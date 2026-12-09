@@ -218,11 +218,24 @@ export default function TimelineItem({ item, index }) {
 
       {/* Opposite Side Content (Project Gallery on Desktop) */}
       <motion.div variants={galleryEntrance} className="hidden md:flex md:w-[45%] relative items-start justify-center">
-        {item.projects && item.projects.length > 0 && (
+        {item.projects && item.projects.length > 0 ? (
           <div className="w-full bg-white/30 backdrop-blur-xl rounded-[2rem] p-6 border border-white/40 shadow-[0_8px_32px_rgba(31,38,135,0.05)]">
             <ProjectGallery projects={item.projects} />
           </div>
-        )}
+        ) : item.securityNote ? (
+          <div className="w-full bg-white/30 backdrop-blur-xl rounded-[2rem] p-6 border border-white/40 shadow-[0_8px_32px_rgba(31,38,135,0.05)]">
+            <h5 className="text-[13px] font-bold text-slate-400 mb-4 uppercase tracking-widest px-2">
+              주요 프로젝트 화면
+            </h5>
+            <div className="flex flex-col items-center justify-center h-48 md:h-56 rounded-2xl border border-dashed border-slate-200/90 bg-slate-50/70 px-6 text-center">
+              <div className="w-12 h-12 rounded-2xl bg-slate-100 border border-slate-200/70 flex items-center justify-center mb-3 text-slate-500">
+                <i className="ph-duotone ph-lock-key text-2xl"></i>
+              </div>
+              <p className="text-sm font-bold text-slate-600 mb-1">화면 비공개</p>
+              <p className="text-xs text-slate-400 break-keep">{item.securityNote}</p>
+            </div>
+          </div>
+        ) : null}
       </motion.div>
 
       {/* 3D Perspective Wrapper */}
@@ -265,24 +278,28 @@ export default function TimelineItem({ item, index }) {
               </div>
             </div>
             
-            <h4 className="text-lg font-bold text-blue-500 mb-4 tracking-wide">{item.role}</h4>
+            {item.role && (
+              <h4 className="text-lg font-bold text-blue-500 mb-4 tracking-wide">{item.role}</h4>
+            )}
             
-            <div className="text-slate-600 leading-relaxed mb-8 break-keep text-[15px] space-y-1">
-              {item.description.split('<br>').map((line, i) => {
-                const trimmed = line.trim();
-                const isBullet = trimmed.startsWith('-');
-                return (
-                  <div key={i} className={`relative ${isBullet ? 'pl-3' : 'pl-0'}`}>
-                    {isBullet && (
-                      <span className="absolute left-0 top-0">-</span>
-                    )}
-                    <span className={!isBullet && i > 0 && item.description.split('<br>')[i-1].trim().startsWith('-') ? 'pl-3 block' : ''}>
-                      {isBullet ? trimmed.substring(1).trim() : trimmed}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
+            {item.description && (
+              <div className="text-slate-600 leading-relaxed mb-8 break-keep text-[15px] space-y-1">
+                {item.description.split('<br>').map((line, i) => {
+                  const trimmed = line.trim();
+                  const isBullet = trimmed.startsWith('-');
+                  return (
+                    <div key={i} className={`relative ${isBullet ? 'pl-3' : 'pl-0'}`}>
+                      {isBullet && (
+                        <span className="absolute left-0 top-0">-</span>
+                      )}
+                      <span className={!isBullet && i > 0 && item.description.split('<br>')[i-1].trim().startsWith('-') ? 'pl-3 block' : ''}>
+                        {isBullet ? trimmed.substring(1).trim() : trimmed}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
             
             <div className="flex flex-wrap gap-2">
               {item.techStack.map((tech, i) => (
@@ -296,11 +313,23 @@ export default function TimelineItem({ item, index }) {
             </div>
 
             {/* Project Gallery Area (Mobile Only) */}
-            {item.projects && item.projects.length > 0 && (
+            {item.projects && item.projects.length > 0 ? (
               <div className="md:hidden mt-8 pt-6 border-t border-slate-100/50">
                 <ProjectGallery projects={item.projects} />
               </div>
-            )}
+            ) : item.securityNote ? (
+              <div className="md:hidden mt-8 pt-6 border-t border-slate-100/50">
+                <div className="flex items-center gap-3 rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 px-4 py-3.5 text-left">
+                  <div className="w-9 h-9 rounded-xl bg-slate-100 border border-slate-200/70 flex items-center justify-center shrink-0 text-slate-500">
+                    <i className="ph-duotone ph-lock-key text-lg"></i>
+                  </div>
+                  <div>
+                    <p className="text-xs font-bold text-slate-600">화면 비공개</p>
+                    <p className="text-[11px] text-slate-400 break-keep">{item.securityNote}</p>
+                  </div>
+                </div>
+              </div>
+            ) : null}
           </div>
         </motion.div>
       </div>
